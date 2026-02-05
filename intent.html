@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Intent Tester</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f9; text-align: center; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 12px; margin: 5px 0; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-phonepe { background-color: #5f259f; }
+        .btn-paytm { background-color: #00baf2; }
+        .btn-generic { background-color: #2e7d32; }
+        .status { margin-top: 15px; font-size: 0.9em; color: #666; }
+    </style>
+</head>
+<body>
+
+    <h2>UPI Payment Tester</h2>
+
+    <div class="card">
+        <label>UPI ID (VPA)</label>
+        <input type="text" id="vpa" value="paytmqr5o4wnm@ptys">
+        
+        <label>Merchant Code (Try 0000 or 5411)</label>
+        <input type="text" id="mc" value="0000">
+
+        <label>Amount</label>
+        <input type="number" id="amount" value="1">
+
+        <hr>
+
+        <button class="btn-phonepe" onclick="pay('phonepe')">Pay with PhonePe</button>
+        <button class="btn-paytm" onclick="pay('paytm')">Pay with Paytm</button>
+        <button class="btn-generic" onclick="pay('generic')">Open UPI Chooser</button>
+
+        <div class="status" id="debug">Ready to test...</div>
+    </div>
+
+    <script>
+        function pay(app) {
+            const vpa = document.getElementById('vpa').value;
+            const mc = document.getElementById('mc').value;
+            const am = document.getElementById('amount').value;
+            const name = "Lakhbir Kumar Singh";
+            const txnId = "TEST" + Date.now();
+
+            // Core UPI String
+            // Added &mode=02 and &purpose=00 which often helps PhonePe verification
+            const upiBase = `pa=${vpa}&pn=${encodeURIComponent(name)}&am=${am}&cu=INR&tr=${txnId}&mc=${mc}&mode=02&purpose=00`;
+            
+            let intentUrl = "";
+
+            if (app === 'phonepe') {
+                intentUrl = `phonepe://pay?${upiBase}`;
+            } else if (app === 'paytm') {
+                intentUrl = `paytmmp://pay?${upiBase}`;
+            } else {
+                intentUrl = `upi://pay?${upiBase}`;
+            }
+
+            document.getElementById('debug').innerText = "Trying: " + app;
+            
+            // Trigger Intent
+            window.location.href = intentUrl;
+        }
+    </script>
+</body>
+</html>
