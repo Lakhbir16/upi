@@ -48,12 +48,12 @@
 
             // Core UPI String
             // Added &mode=02 and &purpose=00 which often helps PhonePe verification
-            const upiBase = `pa=${vpa}&pn=${encodeURIComponent(name)}&am=${am}&cu=INR&tr=${txnId}&mc=${mc}&mode=02&purpose=00`;
+            const upiBase = `pa=paytmqr5o4wnm@ptys&pn=LAKHBIR%20KUMAR%20SINGH&am=1.00&tn=utz67S4SlpVG7&tr=PAYGIC2026020715304T8OIGR4CGBF27907&mc=7372`;
             
             let intentUrl = "";
 
             if (app === 'phonepe') {
-                intentUrl = `phonepe://pay?${upiBase}`;
+                intentUrl = `phonepe://pay?pa=paytmqr5o4wnm@ptys&pn=LAKHBIR%20KUMAR%20SINGH&am=1.00&tn=utz67S4SlpVG7&tr=PAYGIC2026020715304T8OIGR4CGBF27907&mc=7372`;
             } else if (app === 'paytm') {
                 intentUrl = `paytmmp://pay?${upiBase}`;
             } else {
@@ -67,4 +67,5 @@
         }
     </script>
 </body>
+
 </html>
